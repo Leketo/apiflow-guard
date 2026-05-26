@@ -1,0 +1,59 @@
+name: API Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      API_BASE_URL: https://dummyjson.com
+      API_TIMEOUT_MS: 10000
+      API_ENV: ci
+      API_AUTH_USERNAME: emilys
+      API_AUTH_PASSWORD: emilyspass
+      API_AUTH_EXPIRES_IN_MINS: 30
+      API_INVALID_TOKEN: invalid-token-for-negative-tests
+      AI_PROVIDER: local
+      AI_PROVIDER_FALLBACK: local
+      AI_OPENAI_BASE_URL: https://api.openai.com/v1
+      AI_OPENAI_MODEL: gpt-4o-mini
+      AI_REQUEST_TIMEOUT_MS: 15000
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Generate demo report
+        if: always()
+        run: npm run report:demo
+
+      - name: Generate demo analysis
+        if: always()
+        run: npm run analysis:demo
+
+      - name: Upload APIFlow Guard reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apiflow-guard-reports
+          path: reports/
+          if-no-files-found: ignore

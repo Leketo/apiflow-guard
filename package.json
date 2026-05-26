@@ -1,0 +1,34 @@
+{
+  "name": "apiflow-guard",
+  "version": "0.1.0",
+  "description": "APIFlow Guard is a TypeScript framework for validating real API business flows.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "analysis:demo": "node scripts/generateDemoAnalysis.mjs",
+    "analysis:demo:openai": "node scripts/generateDemoOpenAiAnalysis.mjs",
+    "report:demo": "node scripts/generateDemoReport.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "validate": "npm run typecheck && npm test && npm run report:demo && npm run analysis:demo"
+  },
+  "keywords": [
+    "api-testing",
+    "typescript",
+    "vitest",
+    "automation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
